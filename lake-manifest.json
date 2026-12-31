@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "zimny_creative_oeis_records",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

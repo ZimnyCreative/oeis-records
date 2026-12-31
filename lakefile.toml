@@ -1,0 +1,13 @@
+name = "zimny_creative_oeis_records"
+version = "1.8.0"
+defaultTargets = ["Results"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Results"

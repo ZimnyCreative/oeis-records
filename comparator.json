@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Results.All",
+  "theorem_names": [
+    "oeis_a398429_n17_ge_96",
+    "oeis_a398429_n18_ge_119",
+    "oeis_a398429_n19_ge_133",
+    "oeis_a400437_n39_ge_27",
+    "oeis_a400437_n40_ge_30",
+    "oeis_a400437_n42_ge_27"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
