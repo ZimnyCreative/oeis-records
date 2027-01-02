@@ -1,7 +1,7 @@
 /-
   OEIS A398429 (Multinomial Sidon Subset of B(17)):
-  Verified lower bound a(17) >= 96 (strictly beating published bound 89).
-  Pure kernel verification.
+  Constructive lower bound a(17) >= 96; OEIS listed a(17) >= 89 when checked on 2027-01-02.
+  Lean 4 proof source; see README for reproduction and verification status.
 -/
 
 set_option maxRecDepth 200000
@@ -228,6 +228,7 @@ theorem nodup_of_isStrictlyInc (l : List Nat) (h : isStrictlyInc l = true) : l.N
 
 theorem witness_length : vals.length = 96 := rfl
 
+-- Historical numerical comparison to the OEIS-listed baseline, not a priority claim.
 theorem witness_beats_published : 89 < vals.length := by decide
 
 theorem witness_all_in_Bn : witness.all validMultinomial = true := rfl
@@ -249,8 +250,9 @@ end ZimnyCreative.Combinatorics.OEISA398429.N17
 
 /-
   OEIS A398429 (Multinomial Sidon Subset of B(18)):
-  Verified lower bound a(18) >= 119 (strictly beating published bound 85).
-  Pure kernel verification.
+  Constructive lower bound a(18) >= 119; the OEIS-listed a(17) >= 89 and
+  unit-step lower-bound inequality imply a(18) >= 90 (checked 2027-01-02).
+  Lean 4 proof source; see README for reproduction and verification status.
 -/
 
 set_option maxRecDepth 200000
@@ -500,6 +502,9 @@ theorem nodup_of_isStrictlyInc (l : List Nat) (h : isStrictlyInc l = true) : l.N
 
 theorem witness_length : vals.length = 119 := rfl
 
+-- Historical numerical comparison to 85 retained for compatibility.
+-- The OEIS-implied baseline checked on 2027-01-02 is at least 90. This lemma establishes
+-- only its displayed inequality, not publication priority.
 theorem witness_beats_published : 85 < vals.length := by decide
 
 theorem witness_all_in_Bn : witness.all validMultinomial = true := rfl

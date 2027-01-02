@@ -1,6 +1,6 @@
 /-!
 # OEIS A400437(42) ≥ 27 — Full End-to-End Prop Theorem (Torus No-Three-In-Line on Z_42 × Z_42)
-Pure Lean 4.37.1 kernel verification (zero unproved placeholders, zero untrusted evaluators, zero Mathlib imports, standard axioms only).
+Lean 4.37.1 proof source. See README for reproduction and verification status.
 -/
 
 set_option maxRecDepth 200000

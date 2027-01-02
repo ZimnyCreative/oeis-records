@@ -1,8 +1,7 @@
 /-
-  Lean 4.37.1 Formal Verification Module:
-  Full End-to-End Prop Proof for OEIS A400437 (n = 39, 27 points — new world record, +1 over published a(39) >= 26).
-  Zero sorry, zero native_decide, zero custom axioms.
-  Standard axioms only: [propext, Classical.choice, Quot.sound] (or empty).
+  Lean 4.37.1 proof source for OEIS A400437 (n = 39, 27 points).
+  This is one above the OEIS-listed lower bound of 26 checked on 2027-01-02;
+  no claim of worldwide priority is made. See README for reproduction and verification status.
 -/
 
 set_option maxRecDepth 200000
@@ -469,6 +468,7 @@ theorem nodup_of_map {α β : Type} (f : α → β) : ∀ l : List α, (l.map f)
     exact h.1 (List.mem_map_of_mem ha)
 
 theorem pts_length : pts.length = 27 := rfl
+-- Historical numerical comparison to the OEIS-listed baseline, not a priority claim.
 theorem pts_beats_published_by_1 : 26 + 1 = pts.length := rfl
 theorem pts_in_bounds : pts.all (fun p => Nat.blt p.1 39 && Nat.blt p.2 39) = true := rfl
 theorem pts_encoded_strictly_inc : isStrictlyInc ptsEncoded = true := rfl

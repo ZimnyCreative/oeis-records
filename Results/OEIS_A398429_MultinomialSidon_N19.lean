@@ -1,7 +1,7 @@
 /-!
 # OEIS A398429(19) ≥ 133 (Multinomial Sidon in B(19))
-Pure Lean 4.37.1 kernel verification (zero unproved placeholders, zero untrusted evaluators, standard axioms only).
-Uses an `O(m² log m)` balanced `SumTree` left-inverse certificate proving that every pair
+Lean 4.37.1 proof source. See README for reproduction and verification status.
+Uses a balanced `SumTree` left-inverse certificate for injectivity: every pair
 `a ≤ b` in `vals19` maps injectively to `a + b` (all `8,911` pairwise sums strictly distinct!).
 -/
 
@@ -236,7 +236,7 @@ theorem a398429_n19_strictly_inc : isStrictlyInc vals19 = true := rfl
 theorem a398429_n19_nodup : vals19.Nodup := nodup_of_isStrictlyInc vals19 a398429_n19_strictly_inc
 theorem a398429_n19_tree_check : checkSidonTree vals19 sumTree19 = true := rfl
 
-/-- Unconditional Lean-kernel proof: `OEIS A398429(19) ≥ 133` (`8,911` pairwise sums all distinct). -/
+/-- Sidon property of the explicit 133-element witness (`8,911` unordered pairwise sums). -/
 theorem a398429_n19_is_sidon : IsSidonList vals19 :=
   isSidonList_of_tree_check vals19 sumTree19 a398429_n19_tree_check
 
