@@ -1,6 +1,6 @@
-Zimny Creative — Verified OEIS Lower Bounds
+Zimny Creative — Constructive OEIS Lower Bounds
 Copyright 2026 Zimny Creative.
 
-This product includes formal Lean 4 mathematical proofs and explicit finite
-combinatorial witnesses developed by Zimny Creative and licensed under the
-Apache License, Version 2.0.
+This product includes Lean 4 proof sources and explicit finite combinatorial
+witnesses developed through AI-assisted research at Zimny Creative and licensed
+under the Apache License, Version 2.0.

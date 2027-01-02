@@ -1,6 +1,6 @@
-# Zimny Creative — Verified OEIS Lower Bounds
+# Zimny Creative — Constructive OEIS Lower Bounds
 
-Lean `4.37.1` (`leanprover/lean4:v4.37.1`) proofs and explicit coordinate witnesses for six constructive lower bounds (`0` external dependencies):
+Lean `4.37.1` (`leanprover/lean4:v4.37.1`) proof sources and explicit integer and coordinate witnesses for six constructive lower bounds (no external Lean package dependencies). The bounds are not claims of optimality or worldwide priority.
 
 | Sequence | Term | Lower Bound | Proof Module | Witness |
 |---|---:|---:|---|---|
@@ -14,15 +14,40 @@ Lean `4.37.1` (`leanprover/lean4:v4.37.1`) proofs and explicit coordinate witnes
 ## Repository Files
 
 - `Challenge.lean` — Target theorem statements (`sorry`-stubbed)
-- `Results.lean`, `Results/All.lean`, `Results/OEIS_*.lean` — Complete Lean `4.37.1` proofs
-- `comparator.json` — Configuration for `lake comparator`
+- `Results.lean`, `Results/All.lean`, `Results/OEIS_*.lean` — Lean `4.37.1` proof sources
+- `comparator.json` — Configuration for an external comparator-enabled environment (comparator not bundled)
 - `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` — Pinned Lean `4.37.1` build configuration
 - `witnesses/oeis_a398429_witnesses.json`, `witnesses/oeis_a400437_witnesses.json` — Explicit integer/coordinate witnesses
 - `LICENSE`, `NOTICE` — Apache License 2.0 (Copyright 2026 Zimny Creative)
 
-## Verify
+## Reproduce
+
+With Git and an installed Lean toolchain manager (elan), run these commands in the repository:
 
 ```bash
+lean --version
 lake build
-lake comparator
 ```
+
+Check that the Lean version is `4.37.1`. The default build target is `Results`; `Challenge.lean` contains intentional target placeholders and is not the solution.
+
+For an axiom audit, create a temporary file named `AxiomAudit.lean` in the repository with the following contents and run `lake env lean AxiomAudit.lean`:
+
+```lean
+import Results.All
+#print axioms oeis_a398429_n17_ge_96
+#print axioms oeis_a398429_n18_ge_119
+#print axioms oeis_a398429_n19_ge_133
+#print axioms oeis_a400437_n39_ge_27
+#print axioms oeis_a400437_n40_ge_30
+#print axioms oeis_a400437_n42_ge_27
+```
+
+The optional `comparator.json` lists the six theorem names and permitted axioms for an external comparator-enabled environment. The comparator executable is not bundled; `lake comparator` is not a standalone command supplied by this project. An independent stock Lean replay or axiom-audit receipt is not included in the release.
+
+See [ERRATA.md](ERRATA.md) for the scope of an independent exact witness check, baseline comparisons and historical archive clarifications.
+
+## Attribution
+
+These artifacts were developed through AI-assisted research at Zimny Creative.
+Prior definitions and results: [Felix Huber, *Large Sidon Subsets of Distinct Multinomial Coefficients* (2026)](https://arxiv.org/abs/2608.02667) and [OEIS A398429](https://oeis.org/A398429); Azmi C. Özgen, [OEIS A400437](https://oeis.org/A400437), its [witnesses and checker](https://oeis.org/A400437/a400437.txt), and the earlier literature cited there.

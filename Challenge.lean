@@ -1,6 +1,7 @@
 /-
   Challenge.lean — Target theorem statements for six constructive OEIS lower bounds.
-  Verified via `lake comparator` against `Results.All`.
+  Targets for comparison against `Results.All` using the external comparator
+  configuration. The target proofs are intentionally stubbed.
 -/
 
 def fact : Nat → Nat
