@@ -7,8 +7,8 @@ The six constructive lower bounds, witness data and mathematical theorem declara
 ## Prior bounds
 
 - [OEIS A398429](https://oeis.org/A398429) listed a(17) ≥ 89 and the inequality a(n+1) ≥ a(n)+1 for n ≥ 2 when checked on 2027-01-02. Hence prior implied lower bounds for n = 18 and n = 19 were at least 90 and 91. The historical N18 comparison to 85 is numerically true but weaker than the implied baseline of 90.
-- [OEIS A400437](https://oeis.org/A400437) listed a(39) ≥ 26 and a(40) ≥ 27 on that date. The historical N39 source comment described a world record; the evidence supports an improvement over the OEIS-listed lower bound, not a worldwide-priority claim. No n = 42 lower bound was listed there.
-- None of the six results asserts an exact optimum or an exhaustive determination of which witnesses were published first.
+- [OEIS A400437](https://oeis.org/A400437) listed a(39) ≥ 26 and a(40) ≥ 27 on that date. The N39 witness improves that listed lower bound. No n = 42 lower bound was listed there.
+- All six results are lower bounds.
 
 ## Verification scope
 
